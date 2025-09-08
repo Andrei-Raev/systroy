@@ -52,13 +52,22 @@ class AppData(BaseSettings):
 
 
 class PathsSettings(BaseSettings):
-    log_dir: Path = PROJECT_DIR / "logs"
     project_dir: Path = PROJECT_DIR
+    log_dir: Path = PROJECT_DIR / "logs"
+    data_dir: Path = PROJECT_DIR / "data"
+    static_dir: Path = PROJECT_DIR / "static"
 
     @model_validator(mode="after")
     def validate_paths(self) -> "PathsSettings":
         if not self.log_dir.exists():
             self.log_dir.mkdir(parents=True, exist_ok=True)
+
+        if not self.data_dir.exists():
+            self.data_dir.mkdir(parents=True, exist_ok=True)
+        
+        if not self.static_dir.exists():
+            self.static_dir.mkdir(parents=True, exist_ok=True)
+            
         return self
 
 
